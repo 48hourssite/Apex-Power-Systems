@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex Power Systems - 24/7 Commercial & Emergency Electrical</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        /* --- CSS STYLES --- */
+
+        /* 1. Global & Variables
+        ------------------------------------------- */
+        :root {
+            --primary-red: #dc3545;
+            --dark-grey: #212529;
+            --white: #ffffff;
+            --light-grey: #f8f9fa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: var(--dark-grey);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Anton', sans-serif;
+            text-transform: uppercase;
+            line-height: 1.2;
+            letter-spacing: 1px;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+        
+        /* 2. Top Bar
+        ------------------------------------------- */
+        .top-bar {
+            background-color: var(--primary-red);
+            color: var(--white);
+            text-align: center;
+            padding: 10px 0;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        /* 3. Header & Navigation
+        ------------------------------------------- */
+        .main-header {
+            background-color: var(--white);
+            padding: 20px 0;
+            border-bottom: 1px solid #e0e0e0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .main-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Anton', sans-serif;
+            font-size: 1.8rem;
+            color: var(--dark-grey);
+            letter-spacing: 1px;
+        }
+
+        .main-nav ul {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+
+        .main-nav ul li {
+            margin-left: 25px;
+        }
+
+        .main-nav a {
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .main-nav a:hover {
+            color: var(--primary-red);
+        }
+        
+        .header-phone {
+            font-family: 'Anton', sans-serif;
+            font-size: 1.2rem;
+            color: var(--primary-red);
+            margin-left: 30px;
+        }
+        
+        .header-phone i {
+            margin-right: 5px;
+        }
+        
+        /* 4. Hero Section
+        ------------------------------------------- */
+        .hero {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.pexels.com/photos/577769/pexels-photo-577769.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 5rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            font-family: 'Anton', sans-serif;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-red);
+            color: var(--white);
+            border: 2px solid var(--primary-red);
+        }
+        
+        .btn-primary:hover {
+            background-color: #c82333;
+            border-color: #c82333;
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--white);
+            color: var(--dark-grey);
+        }
+
+        /* 5. Services Section
+        ------------------------------------------- */
+        #services {
+            background-color: var(--light-grey);
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            text-align: center;
+        }
+        
+        .service-item i {
+            font-size: 3rem;
+            color: var(--primary-red);
+            margin-bottom: 20px;
+        }
+
+        .service-item h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        /* 6. Why Us Section
+        ------------------------------------------- */
+        .why-us-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            text-align: center;
+        }
+
+        .why-us-item {
+            padding: 30px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        .why-us-item h3 {
+            font-size: 1.5rem;
+            color: var(--primary-red);
+        }
+
+        /* 7. Testimonial Section
+        ------------------------------------------- */
+        #testimonial {
+            background-color: var(--dark-grey);
+            color: var(--white);
+        }
+        
+        .testimonial-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .testimonial-content blockquote {
+            font-size: 1.5rem;
+            font-style: italic;
+            border-left: 4px solid var(--primary-red);
+            padding-left: 20px;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .testimonial-content cite {
+            font-weight: 700;
+            font-style: normal;
+            font-size: 1.1rem;
+            display: block;
+            text-align: right;
+        }
+
+        /* 8. Contact & Footer Section
+        ------------------------------------------- */
+        #contact {
+            background-color: var(--dark-grey);
+            color: var(--white);
+            text-align: center;
+            padding-bottom: 20px; /* Reduced padding for footer */
+        }
+        
+        .contact-content h2 {
+            font-size: 3.5rem;
+        }
+
+        .contact-content p {
+            margin-top: 15px;
+            font-size: 1.1rem;
+        }
+
+        .contact-phone {
+            display: block;
+            font-family: 'Anton', sans-serif;
+            font-size: 3rem;
+            color: var(--primary-red);
+            margin: 20px 0;
+            letter-spacing: 2px;
+            transition: color 0.3s ease;
+        }
+        
+        .contact-phone:hover {
+            color: #ff6b7b;
+        }
+
+        .contact-email a {
+             color: var(--white);
+             text-decoration: underline;
+        }
+        
+        .footer {
+            border-top: 1px solid #444;
+            margin-top: 60px;
+            padding-top: 20px;
+        }
+        
+        .footer p {
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+
+        /* 9. Responsive Design
+        ------------------------------------------- */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 4rem;
+            }
+            .hero p {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-header .container {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .main-nav ul {
+                padding: 0;
+            }
+            
+            .header-phone {
+                display: none; /* Hide header phone on mobile to avoid clutter, it's prominent in contact */
+            }
+
+            .hero {
+                height: 70vh;
+            }
+            
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .services-grid,
+            .why-us-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .contact-content h2 {
+                font-size: 2.5rem;
+            }
+            .contact-phone {
+                font-size: 2.2rem;
+            }
+
+            .testimonial-content blockquote {
+                font-size: 1.2rem;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        24/7 EMERGENCY SERVICE AVAILABLE: CALL (713) 555-0199 NOW
+    </div>
+
+    <header class="main-header">
+        <div class="container">
+            <a href="#" class="logo">Apex Power Systems</a>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#services">Commercial</a></li>
+                    <li><a href="#contact">Emergency</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <a href="tel:7135550199" class="header-phone">
+                <i class="fa-solid fa-phone"></i> (713) 555-0199
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" id="hero">
+            <div class="hero-content">
+                <h1>Power Down? We're On It.</h1>
+                <p>24/7 Emergency and Commercial Electrical Services for Houston Businesses.</p>
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn btn-primary">Request Emergency Service</a>
+                    <a href="#contact" class="btn btn-outline">Get a Commercial Quote</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="services">
+            <div class="container">
+                <h2 class="section-title">Our Core Services</h2>
+                <div class="services-grid">
+                    <div class="service-item">
+                        <i class="fa-solid fa-bolt-lightning"></i>
+                        <h3>24/7 Emergency Repairs</h3>
+                        <p>Power outages, faulty wiring, panel failures. Our rapid-response team is available around the clock to get your business back online safely and quickly.</p>
+                    </div>
+                    <div class="service-item">
+                        <i class="fa-solid fa-building"></i>
+                        <h3>Commercial Electrical Services</h3>
+                        <p>From new construction wiring to tenant build-outs, routine maintenance, and lighting upgrades, we are Houston's trusted partner for commercial electrical needs.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="why-us">
+            <div class="container">
+                 <h2 class="section-title">Why Choose Apex</h2>
+                <div class="why-us-grid">
+                    <div class="why-us-item">
+                        <h3>Rapid Response</h3>
+                    </div>
+                    <div class="why-us-item">
+                        <h3>Licensed & Insured</h3>
+                    </div>
+                    <div class="why-us-item">
+                        <h3>Experienced Commercial Technicians</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="testimonial">
+            <div class="container">
+                <div class="testimonial-content">
+                    <blockquote>When our restaurant lost power during dinner service, Apex was there in 30 minutes. They're lifesavers. We now use them for all our electrical maintenance.</blockquote>
+                    <cite>– Carlos R., Restaurant Owner</cite>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="container">
+                <div class="contact-content">
+                    <h2>Get Power Back. Now.</h2>
+                    <p>For Emergencies, Call Immediately:</p>
+                    <a href="tel:7135550199" class="contact-phone">(713) 555-0199</a>
+                    <p class="contact-email">For non-urgent inquiries, email: <a href="mailto:service@apexpower.pro">service@apexpower.pro</a></p>
+                    <p>Serving businesses across the greater Houston area.</p>
+                </div>
+                <footer class="footer">
+                    <p>© 2025 Apex Power Systems.</p>
+                </footer>
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>
